@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMI Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+label{
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.reset-btn{
+    background:red;
+}
+
+.reset-btn:hover{
+    background:darkred;
+}
+
+.dh-btn{
+    background:green;
+}
+
+.result{
+    margin-top:20px;
+    text-align:center;
+    line-height:2;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#555;
+}
+
+@media(max-width:500px){
+.container{
+width:95%;
+}
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>💰 EMI Calculator</h1>
+
+<label>Loan Amount (₹)</label>
+<input type="number" id="amount" placeholder="500000">
+
+<label>Interest Rate (%)</label>
+<input type="number" id="rate" placeholder="8.5">
+
+<label>Loan Tenure (Years)</label>
+<input type="number" id="time" placeholder="5">
+
+<button onclick="calculateEMI()">Calculate EMI</button>
+
+<button class="reset-btn" onclick="resetFields()">Reset</button>
+
+<div class="result">
+<h2 id="emi"></h2>
+<h3 id="interest"></h3>
+<h3 id="total"></h3>
+</div>
+
+<a href="https://digitalheroesco.com" target="_blank">
+<button class="dh-btn">
+Built for Digital Heroes
+</button>
+</a>
+
+<div class="footer">
+<h3>Ashish Rathor</h3>
+<p>ashishrathor2794@gmail.com</p>
+</div>
+
+</div>
+
+<script>
+function calculateEMI(){
+
+let P=parseFloat(document.getElementById("amount").value);
+let annualRate=parseFloat(document.getElementById("rate").value);
+let years=parseFloat(document.getElementById("time").value);
+
+if(!P || !annualRate || !years){
+alert("Please fill all fields");
+return;
+}
+
+let R=annualRate/12/100;
+let N=years*12;
+
+let EMI=(P*R*Math.pow(1+R,N))/
+        (Math.pow(1+R,N)-1);
+
+let totalPayment=EMI*N;
+let totalInterest=totalPayment-P;
+
+document.getElementById("emi").innerHTML =
+"Monthly EMI = ₹ " + EMI.toFixed(2);
+
+document.getElementById("interest").innerHTML =
+"Total Interest = ₹ " + totalInterest.toFixed(2);
+
+document.getElementById("total").innerHTML =
+"Total Payment = ₹ " + totalPayment.toFixed(2);
+}
+
+function resetFields(){
+
+document.getElementById("amount").value="";
+document.getElementById("rate").value="";
+document.getElementById("time").value="";
+
+document.getElementById("emi").innerHTML="";
+document.getElementById("interest").innerHTML="";
+document.getElementById("total").innerHTML="";
+}
+</script>
+
+</body>
+</html>
